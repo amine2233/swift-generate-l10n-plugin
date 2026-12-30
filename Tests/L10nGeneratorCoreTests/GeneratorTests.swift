@@ -72,7 +72,8 @@ struct RendererTests {
     func rendersSnapshot() throws {
         let catalog = try XCStringsParser().parse(Data(catalogJSON.utf8))
         let rendered = SwiftL10nRenderer().render(catalog, options: GenerationOptions(accessLevel: .package))
-        let body = rendered.source.components(separatedBy: "import Foundation\n\n")[1]
+        #expect(rendered.source.hasPrefix("// swiftformat:disable all\n"))
+        let body = rendered.source.components(separatedBy: "DO NOT EDIT MANUALLY: run `swift package --allow-writing-to-package-directory l10n`.\n")[1]
         #expect(body == """
         package enum L10n {
             /// Untranslated key
