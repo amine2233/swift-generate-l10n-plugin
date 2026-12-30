@@ -1,0 +1,16 @@
+[tasks.test]
+description = "Run the core unit tests (macOS and Linux)."
+run = "swift test"
+
+[tasks.example]
+description = "Regenerate the example's L10n.swift and run it (macOS)."
+dir = "Examples/L10nExample"
+run = '''
+swift package --allow-writing-to-package-directory l10n --target ExampleLocalization --access-level public
+swift run l10n-example
+'''
+
+[tasks.check-example]
+description = "Fail when the example's L10n.swift is out of date."
+dir = "Examples/L10nExample"
+run = "swift package --allow-writing-to-package-directory l10n --target ExampleLocalization --access-level public --check"
